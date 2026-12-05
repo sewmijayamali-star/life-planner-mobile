@@ -1,50 +1,132 @@
-# Welcome to your Expo app 👋
+# Life Planner – Smart Task Management App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Life Planner is a mobile productivity application built with **React Native**, **Expo**, and **TypeScript**. It is designed to help users organise tasks and plan activities across daily, weekly, and monthly views.
 
-## Get started
+## Screenshots
 
-1. Install dependencies
+## Screenshots
 
-   ```bash
-   npm install
-   ```
+<p align="center">
+  <img src="todo-management.webp" alt="Todo Management" width="230" />
+  <img src="weekly-planner.webp" alt="Weekly Planner" width="230" />
+</p>
 
-2. Start the app
+<p align="center">
+  <img src="monthly-calendar.webp" alt="Monthly Calendar" width="230" />
+  <img src="special-days.webp" alt="Special Days" width="230" />
+</p>
 
-   ```bash
-   npx expo start
-   ```
+## Features
 
-In the output, you'll find options to open the app in a
+### Task Management
+- Create and view tasks.
+- Mark tasks as active or completed.
+- Filter tasks by **All**, **Active**, and **Completed**.
+- Delete tasks.
+- View total, active, and completed task counts.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Weekly Planner
+- View the days of the current week (Monday to Sunday).
+- Add tasks to individual days, with an optional time.
+- Mark weekly tasks as completed.
+- Delete tasks with a confirmation prompt.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Monthly Calendar
+- Navigate between months.
+- Select dates to manage special-day entries.
+- Mark dates as holidays, birthdays, reminders, meetings, or deadlines.
+- View and remove saved special-day entries.
 
-## Get a fresh project
+### Authentication and API Integration
+- Login and registration screens.
+- Connects to a separate REST API for authentication and to-do operations.
+- Uses JWT Bearer tokens for authenticated API requests.
 
-When you're ready, run:
+## Technology Stack
 
-```bash
-npm run reset-project
+| Area | Technologies |
+|---|---|
+| Mobile application | React Native, Expo SDK 54 |
+| Programming language | TypeScript |
+| Navigation | React Navigation 7 – Bottom Tabs |
+| API communication | Axios |
+| Local storage | AsyncStorage |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| Authentication | REST API, JWT Bearer tokens |
+| Icons | Expo Vector Icons |
+
+## Application Structure
+
+```text
+life-planner-mobile/
+├── App.tsx
+├── app.json
+├── package.json
+├── src/
+│   ├── navigation/
+│   │   └── AppNavigator.tsx
+│   ├── screens/
+│   │   ├── AuthScreen.tsx
+│   │   ├── HomeScreen.tsx
+│   │   ├── TodosScreen.tsx
+│   │   ├── WeeklyScreen.tsx
+│   │   └── MonthlyScreen.tsx
+│   └── services/
+│       └── api.ts
+├── components/
+└── assets/
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+### Prerequisites
+- Node.js and npm
+- Expo Go on a compatible device, or an Android emulator
+- Git
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Clone the repository
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+git clone https://github.com/sewmijayamali-star/life-planner-mobile.git
+cd life-planner-mobile
+```
 
-## Join the community
+### 2. Install dependencies
 
-Join our community of developers creating universal apps.
+```bash
+npm install
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Start the Expo development server
+
+```bash
+npx expo start
+```
+
+Scan the QR code with Expo Go, or press `a` to open the app in an Android emulator.
+
+## Backend Integration
+
+The mobile application communicates with a separately maintained Node.js and Express.js backend. The backend uses MongoDB Atlas and exposes REST API endpoints for authentication and task operations.
+
+The Axios service currently contains a configured API base URL in `src/services/api.ts`. The backend was previously deployed on **Railway**, but that deployment is currently **paused**. Therefore, the live API may not be available at the moment.
+
+To run the application against a working backend, update the API base URL in `src/services/api.ts` to the address of your running backend.
+
+The mobile app uses JWT Bearer tokens for authenticated requests.
+
+## Data Handling and Current Scope
+
+- To-do operations use the connected backend API.
+- Monthly special-day entries are stored locally on the device using AsyncStorage.
+- Weekly planner tasks are currently maintained in screen state; persistent storage for weekly plans is not implemented in the inspected app code.
+- The Home screen's progress figures are static placeholders in the current implementation.
+- The backend is maintained separately from this mobile application repository.
+
+## Author
+
+**Sewmini Samarasinghe**
+
+- GitHub: [@sewmijayamali-star](https://github.com/sewmijayamali-star)
+- Repository: [life-planner-mobile](https://github.com/sewmijayamali-star/life-planner-mobile)
