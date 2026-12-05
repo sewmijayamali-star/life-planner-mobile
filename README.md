@@ -4,8 +4,6 @@ Life Planner is a mobile productivity application built with **React Native**, *
 
 ## Screenshots
 
-## Screenshots
-
 <p align="center">
   <img src="todo-management.webp" alt="Todo Management" width="230" />
   <img src="weekly-planner.webp" alt="Weekly Planner" width="230" />
